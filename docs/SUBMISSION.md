@@ -33,6 +33,14 @@ answer(question) -> {"answer": str, "citations": ["KB-007"], "abstained": bool}
 | Conversation | Last 6 messages kept in the browser only (cleared on New chat); at most one clarifying question, then a ticket |
 | Privacy | No chat history is stored; logs contain masked text only |
 
+## Beyond the brief
+- **Chat memory:** remembers the last 6 messages, so follow-ups like "and on Linux?" work. Kept in the browser only; nothing is stored on the server.
+- **One clarifying question:** a vague problem gets one question, then an answer or a ticket, never a loop.
+- **No junk tickets:** three outcomes: an answer, a ticket (work question the KB doesn't cover), or a polite decline (unrelated, e.g. jokes, sport).
+- **Natural chat:** greetings and thanks are handled by the prompt, and replies come in the employee's language (e.g. Hinglish).
+- **Measured, not guessed:** models and temperatures compared on the same test set; token usage logged for every call to track cost.
+- **Web app:** chat UI with sources, copy button and dark/light mode, deployed on Vercel.
+
 ## Edge cases covered
 - Deprecated article (VPN address must come from KB-007, not KB-002); Linux on ZenTunnel (unsupported per KB-007)
 - Answer inside a table row (ZT-401, ZT-503, P2 targets)
@@ -56,6 +64,8 @@ Plus 17 multi-turn conversations written like real staff messages, and the 5 sam
 **Still fails / limits:** the P2 answer omits the 1-hour first response; the lockout answer can omit the reset link; short replies to Hinglish questions are sometimes in English; "I want to drive a vehicle" suggests a ticket (borderline at a logistics company); names are not masked; the 0.20 similarity threshold is tuned on a small set; the test cases are mine, so scores on real tickets will be lower.
 
 ## Before going live to 3,000 staff
+Already built: personal-data masking and the P1 "phone ext. 4357" rule. Next:
+
 1. Re-index automatically when an article changes or is retired (webhook, plus a daily check using the content hash).
 2. Never ingest unverified content; require an owner and `status: current`.
 3. Build a test set from real Vectra tickets and run it on every KB or prompt change.
