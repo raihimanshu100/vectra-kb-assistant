@@ -64,8 +64,6 @@ Plus 17 multi-turn conversations written like real staff messages, and the 5 sam
 **Still fails / limits:** the P2 answer omits the 1-hour first response; the lockout answer can omit the reset link; short replies to Hinglish questions are sometimes in English; "I want to drive a vehicle" suggests a ticket (borderline at a logistics company); names are not masked; the 0.20 similarity threshold is tuned on a small set; the test cases are mine, so scores on real tickets will be lower.
 
 ## Before going live to 3,000 staff
-Already built: personal-data masking and the P1 "phone ext. 4357" rule. Next:
-
 1. Re-index automatically when an article changes or is retired (webhook, plus a daily check using the content hash).
 2. Never ingest unverified content; require an owner and `status: current`.
 3. Build a test set from real Vectra tickets and run it on every KB or prompt change.
