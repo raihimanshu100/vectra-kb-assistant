@@ -2,6 +2,8 @@
 
 `answer(question) -> {answer, citations, abstained}`, answered only from the IT knowledge base.
 
+Approach, guardrails, test results and limits: [docs/SUBMISSION.md](docs/SUBMISSION.md).
+
     kb/                articles (source of truth)
     backend/app/       config, clients, ingest, masking, answer
     backend/prompts/   system, user and fixed messages (JSON)
@@ -11,6 +13,7 @@
     eval/              test cases and scoring script
 
 ## Run locally
+
 Copy `.env.example` to `.env` and fill in the keys. Pinecone index: 1536 dimensions, cosine.
 
     python3 -m venv backend/venv && backend/venv/bin/pip install -r requirements.txt
@@ -20,5 +23,6 @@ Copy `.env.example` to `.env` and fill in the keys. Pinecone index: 1536 dimensi
     backend/venv/bin/python eval/run_eval.py                      # tests
 
 ## Deploy (Vercel)
-Set `OPENAI_API_KEY`, `PINECONE_API_KEY` and `PINECONE_INDEX` in the Vercel project's Environment Variables.
+
+`OPENAI_API_KEY`, `PINECONE_API_KEY` and `PINECONE_INDEX` in the Vercel project's Environment Variables.
 Keys are never committed.
