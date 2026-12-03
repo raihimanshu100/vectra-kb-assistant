@@ -1,0 +1,13 @@
+.env
+.env.local
+venv/
+.venv/
+__pycache__/
+node_modules/
+dist/
+.vercel/
+eval/results/
+.DS_Store
+# Private: the company handout and my interview prep
+*.docx
+docs/INTERVIEW_NOTES.md

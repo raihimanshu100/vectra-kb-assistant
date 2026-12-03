@@ -1,0 +1,7 @@
+{
+  "not_covered": "I couldn't find this in the IT knowledge base. Please raise a ticket with the service desk.",
+  "off_topic": "I can only help with Vectra IT help desk questions.",
+  "invalid": "Please type your IT question in a sentence or two (up to 1000 characters).",
+  "error": "Something went wrong on my side. Please try again, or raise a ticket with the service desk.",
+  "p1": "P1 tickets must also be phoned in to the 24x7 desk line (ext. 4357) in addition to the ticket."
+}

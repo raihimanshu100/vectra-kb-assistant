@@ -1,0 +1,4 @@
+{
+  "version": "1.2",
+  "template": "Earlier conversation (context only; answer the latest message):\n{history}\n\nKB excerpts:\n{context}\n\nLatest employee message (write your answer in the same language and script as this message):\n{question}"
+}
