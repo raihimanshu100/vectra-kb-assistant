@@ -1,7 +1,7 @@
 fastapi
 uvicorn
 openai
-pinecone
+pinecone==7.3.0  # 8+ needs orjson, which has no Python 3.15 build for Vercel
 python-dotenv
 pyyaml
 pydantic
